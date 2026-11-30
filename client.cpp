@@ -29,7 +29,7 @@ int32_t cl_request(int fd, char* msg, size_t msg_sz) {
     }
     rv=read_all(fd,&rbuf[4],sz);
     if (rv<0) {
-        printf("write_all error 2");
+        printf("read_all error 2");
         return -1;
     }
     printf("%s",&rbuf[4]);

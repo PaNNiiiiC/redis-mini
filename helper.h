@@ -11,7 +11,7 @@ inline int read_all(int fd,char* rbuf,size_t sz) {
         errno=0;
         ssize_t rv=read(fd,rbuf,sz);
         if (rv<=0) {
-            if (errno==EINTR) continue;
+            if (rv<0&&errno==EINTR) continue;
             return -1;
         }
         sz-=static_cast<size_t>(rv);
@@ -22,8 +22,10 @@ inline int read_all(int fd,char* rbuf,size_t sz) {
 
 inline int write_all(int fd, const char* wbuf,size_t sz) {
     while (sz) {
+        errno=0;
         ssize_t rv=write(fd,wbuf,sz);
         if (rv<=0) {
+            if (rv<0&&errno==EINTR) continue;
             return -1;
         }
         sz-=static_cast<size_t>(rv);
