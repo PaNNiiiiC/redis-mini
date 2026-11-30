@@ -8,8 +8,10 @@ inline void die(const char* s) {
 
 inline int read_all(int fd,char* rbuf,size_t sz) {
     while (sz) {
+        errno=0;
         ssize_t rv=read(fd,rbuf,sz);
         if (rv<=0) {
+            if (errno==EINTR) continue;
             return -1;
         }
         sz-=static_cast<size_t>(rv);
